@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRESTIGE FLEET — Plateforme Professionnelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold-l:#E8C97A;--gold-d:#8A6B28;--gold-bg:rgba(201,168,76,0.08);
+  --obs:#0A0A0B;--onyx:#111114;--carbon:#1A1A1F;--graph:#252530;--slate:#3A3A48;
+  --mist:#8888A0;--silver:#C0C0D0;--white:#F5F5FA;
+  --danger:#E05555;--success:#4CAF80;--info:#5588CC;--warn:#E09040;
+  --r:6px;--r2:10px;--r3:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--obs);color:var(--white);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.35;}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:248px;background:var(--onyx);border-right:1px solid rgba(201,168,76,0.1);display:flex;flex-direction:column;z-index:100;}
+.sidebar-logo{padding:28px 24px 24px;border-bottom:1px solid rgba(255,255,255,0.05);}
+.logo-mark{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.logo-diamond{width:28px;height:28px;background:linear-gradient(135deg,var(--gold-d),var(--gold));transform:rotate(45deg);border-radius:3px;flex-shrink:0;}
+.brand{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;}
+.tagline{font-size:9px;color:var(--mist);letter-spacing:2.5px;text-transform:uppercase;margin-left:38px;}
+.nav-sec{padding:20px 20px 6px;font-size:9px;letter-spacing:2.5px;color:var(--gold-d);text-transform:uppercase;font-weight:500;}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 24px;cursor:pointer;color:var(--mist);font-size:12.5px;transition:all .18s;border-left:2px solid transparent;user-select:none;position:relative;}
+.nav-item:hover{color:var(--white);background:rgba(255,255,255,0.025);}
+.nav-item.active{color:var(--gold);border-left-color:var(--gold);background:rgba(201,168,76,0.06);}
+.nav-icon{width:15px;text-align:center;font-size:13px;opacity:.85;}
+.nav-badge{margin-left:auto;background:var(--danger);color:#fff;font-size:9px;font-weight:600;padding:2px 6px;border-radius:10px;}
+.sidebar-bottom{margin-top:auto;padding:18px 24px;border-top:1px solid rgba(255,255,255,0.05);}
+.user-row{display:flex;align-items:center;gap:10px;}
+.user-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold-d),var(--gold));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--obs);font-weight:600;flex-shrink:0;}
+.user-name{font-size:12px;color:var(--silver);font-weight:500;}
+.user-role{font-size:10px;color:var(--mist);}
+
+/* MAIN */
+.main{margin-left:248px;min-height:100vh;display:flex;flex-direction:column;}
+.topbar{height:60px;background:rgba(10,10,11,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;padding:0 32px;gap:12px;position:sticky;top:0;z-index:50;}
+.topbar-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;color:var(--white);flex:1;}
+.topbar-title em{color:var(--gold);font-style:italic;}
+.btn{padding:8px 18px;border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:.4px;cursor:pointer;border:none;transition:all .18s;white-space:nowrap;}
+.btn-gold{background:var(--gold);color:var(--obs);}
+.btn-gold:hover{background:var(--gold-l);transform:translateY(-1px);}
+.btn-outline{background:transparent;border:1px solid rgba(201,168,76,.3);color:var(--gold);}
+.btn-outline:hover{border-color:var(--gold);background:var(--gold-bg);}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--silver);border:1px solid rgba(255,255,255,.07);}
+.btn-ghost:hover{background:rgba(255,255,255,.09);}
+.btn-danger{background:rgba(224,85,85,.13);color:var(--danger);border:1px solid rgba(224,85,85,.22);}
+.btn-danger:hover{background:rgba(224,85,85,.22);}
+.btn-success{background:rgba(76,175,128,.13);color:var(--success);border:1px solid rgba(76,175,128,.22);}
+.btn-info{background:rgba(85,136,204,.13);color:var(--info);border:1px solid rgba(85,136,204,.22);}
+.btn-sm{padding:5px 12px;font-size:11px;}
+
+.content{padding:30px 32px;flex:1;}
+.page{display:none;}
+.page.active{display:block;animation:fadeIn .25s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* LAYOUT */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.mb16{margin-bottom:16px;}
+.mb24{margin-bottom:24px;}
+
+/* STAT CARD */
+.stat-card{background:var(--carbon);border:1px solid rgba(255,255,255,.06);border-radius:var(--r2);padding:20px 22px;position:relative;overflow:hidden;transition:border-color .2s;}
+.stat-card:hover{border-color:rgba(201,168,76,.18);}
+.stat-card::after{content:'';position:absolute;top:0;right:0;width:56px;height:56px;border-radius:0 10px 0 56px;opacity:.08;}
+.sc-gold::after{background:var(--gold)}.sc-green::after{background:var(--success)}.sc-blue::after{background:var(--info)}.sc-red::after{background:var(--danger)}.sc-warn::after{background:var(--warn)}
+.sc-label{font-size:9.5px;letter-spacing:2px;color:var(--mist);text-transform:uppercase;margin-bottom:10px;}
+.sc-value{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:500;color:var(--white);line-height:1;margin-bottom:6px;}
+.sc-value .unit{font-size:16px;color:var(--mist);font-weight:300;}
+.sc-delta{font-size:11px;color:var(--success);}
+.sc-delta.neg{color:var(--danger);}
+.sc-delta.warn{color:var(--warn);}
+
+/* CARD */
+.card{background:var(--carbon);border:1px solid rgba(255,255,255,.06);border-radius:var(--r2);padding:22px;}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--white);margin-bottom:16px;}
+.card-title em{color:var(--gold);font-style:italic;}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.sec-hdr .card-title{margin-bottom:0;}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead tr{border-bottom:1px solid rgba(255,255,255,.07);}
+th{font-size:9.5px;letter-spacing:2px;color:var(--mist);text-transform:uppercase;padding:10px 14px;text-align:left;font-weight:400;white-space:nowrap;}
+tbody tr{border-bottom:1px solid rgba(255,255,255,.035);transition:background .12s;}
+tbody tr:hover{background:rgba(255,255,255,.022);}
+td{padding:12px 14px;font-size:12.5px;color:var(--silver);vertical-align:middle;}
+.td-primary{color:var(--white);font-weight:500;font-size:13px;}
+.td-sub{font-size:10.5px;color:var(--mist);margin-top:2px;}
+.td-gold{color:var(--gold);font-weight:500;}
+
+/* BADGE */
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:9.5px;letter-spacing:.4px;font-weight:500;text-transform:uppercase;white-space:nowrap;}
+.bg{background:rgba(201,168,76,.14);color:var(--gold);border:1px solid rgba(201,168,76,.22);}
+.bb{background:rgba(76,175,128,.14);color:var(--success);border:1px solid rgba(76,175,128,.22);}
+.br{background:rgba(224,85,85,.14);color:var(--danger);border:1px solid rgba(224,85,85,.22);}
+.bi{background:rgba(85,136,204,.14);color:var(--info);border:1px solid rgba(85,136,204,.22);}
+.bw{background:rgba(224,144,64,.14);color:var(--warn);border:1px solid rgba(224,144,64,.22);}
+.bm{background:rgba(255,255,255,.06);color:var(--mist);border:1px solid rgba(255,255,255,.1);}
+
+/* FORM */
+.form-group{margin-bottom:16px;}
+label{display:block;font-size:10px;letter-spacing:1.8px;color:var(--mist);text-transform:uppercase;margin-bottom:7px;}
+input,select,textarea{width:100%;background:var(--graph);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:10px 13px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:12.5px;outline:none;transition:border-color .18s;}
+input:focus,select:focus,textarea:focus{border-color:rgba(201,168,76,.38);}
+textarea{resize:vertical;min-height:76px;line-height:1.6;}
+select option{background:var(--carbon);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+
+/* PROGRESS */
+.prog{height:4px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;margin-top:7px;}
+.prog-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold-d),var(--gold));}
+.prog-fill.green{background:linear-gradient(90deg,#2d8a5a,var(--success));}
+.prog-fill.red{background:linear-gradient(90deg,#a32d2d,var(--danger));}
+.prog-fill.blue{background:linear-gradient(90deg,#1a5090,var(--info));}
+
+/* ALERT CARDS */
+.alert{padding:13px 16px;border-radius:8px;margin-bottom:10px;}
+.alert-gold{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);border-left:3px solid var(--gold);}
+.alert-red{background:rgba(224,85,85,.07);border:1px solid rgba(224,85,85,.18);border-left:3px solid var(--danger);}
+.alert-green{background:rgba(76,175,128,.07);border:1px solid rgba(76,175,128,.18);border-left:3px solid var(--success);}
+.alert-blue{background:rgba(85,136,204,.07);border:1px solid rgba(85,136,204,.18);border-left:3px solid var(--info);}
+.alert-warn{background:rgba(224,144,64,.07);border:1px solid rgba(224,144,64,.18);border-left:3px solid var(--warn);}
+.alert-title{font-size:11.5px;font-weight:500;margin-bottom:3px;}
+.alert-body{font-size:11.5px;color:var(--mist);}
+
+/* CHART BARS */
+.bar-chart{display:flex;flex-direction:column;gap:10px;}
+.bar-row{display:flex;align-items:center;gap:10px;}
+.bar-label{font-size:11px;color:var(--silver);min-width:80px;text-align:right;}
+.bar-track{flex:1;height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;}
+.bar-val-gold{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold));border-radius:4px;transition:width .6s;}
+.bar-val-blue{height:100%;background:linear-gradient(90deg,#1a5090,var(--info));border-radius:4px;}
+.bar-val-green{height:100%;background:linear-gradient(90deg,#2d8a5a,var(--success));border-radius:4px;}
+.bar-num{font-size:11px;color:var(--white);min-width:56px;font-weight:500;}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;}
+.tl-item{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.035);}
+.tl-item:last-child{border-bottom:none;}
+.tl-dot{width:9px;height:9px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+.tl-body{flex:1;}
+.tl-title{font-size:12.5px;font-weight:500;color:var(--white);margin-bottom:3px;}
+.tl-sub{font-size:11px;color:var(--mist);}
+
+/* VEHICLE GRID */
+.veh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.veh-card{background:var(--carbon);border:1px solid rgba(255,255,255,.06);border-radius:var(--r2);overflow:hidden;transition:all .22s;cursor:pointer;}
+.veh-card:hover{border-color:rgba(201,168,76,.28);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.45);}
+.veh-img{height:140px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--graph),var(--carbon));font-size:56px;position:relative;}
+.veh-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:36px;background:linear-gradient(transparent,var(--carbon));}
+.veh-badge{position:absolute;top:10px;right:10px;}
+.veh-body{padding:16px;}
+.veh-name{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:500;color:var(--white);margin-bottom:2px;}
+.veh-model{font-size:10.5px;color:var(--mist);margin-bottom:12px;letter-spacing:.5px;}
+.veh-price{font-size:20px;font-family:'Cormorant Garamond',serif;color:var(--gold);font-weight:500;}
+.veh-price span{font-size:11px;color:var(--mist);font-family:'DM Sans',sans-serif;font-weight:300;}
+.veh-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.veh-stat{background:var(--graph);border-radius:6px;padding:8px 10px;text-align:center;}
+.veh-stat-val{font-size:13px;font-weight:500;color:var(--white);}
+.veh-stat-lbl{font-size:9px;color:var(--mist);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.veh-footer{padding:12px 16px;border-top:1px solid rgba(255,255,255,.05);display:flex;gap:8px;align-items:center;}
+
+/* CLIENT CARD */
+.client-card{background:var(--carbon);border:1px solid rgba(255,255,255,.06);border-radius:var(--r2);overflow:hidden;transition:all .22s;}
+.client-card:hover{border-color:rgba(201,168,76,.22);}
+.client-header{padding:20px;display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.05);}
+.client-av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;flex-shrink:0;}
+.client-info{flex:1;}
+.client-name{font-size:15px;font-weight:500;color:var(--white);margin-bottom:3px;}
+.client-seg{font-size:10px;color:var(--mist);margin-bottom:6px;}
+.client-body{padding:16px 20px;}
+.client-detail{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:12px;color:var(--silver);}
+.client-detail .icon{width:14px;text-align:center;color:var(--mist);font-size:12px;}
+.client-prefs{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.04);}
+.client-prefs-title{font-size:9.5px;letter-spacing:1.8px;color:var(--mist);text-transform:uppercase;margin-bottom:8px;}
+.pref-tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10.5px;background:var(--gold-bg);color:var(--gold);border:1px solid rgba(201,168,76,.18);margin:2px 3px 2px 0;}
+.client-footer{padding:12px 20px;border-top:1px solid rgba(255,255,255,.04);display:flex;gap:8px;}
+.client-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+.client-kpi{background:var(--graph);border-radius:6px;padding:8px;text-align:center;}
+.client-kpi-val{font-size:16px;font-family:'Cormorant Garamond',serif;color:var(--white);}
+.client-kpi-lbl{font-size:9px;color:var(--mist);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+
+/* CALENDAR STRIP */
+.cal-strip{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;}
+.cal-strip::-webkit-scrollbar{height:3px;}
+.cal-strip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);}
+.cal-day{flex-shrink:0;width:50px;text-align:center;padding:9px 0;border-radius:8px;cursor:pointer;border:1px solid rgba(255,255,255,.06);background:var(--graph);transition:all .15s;}
+.cal-day:hover{border-color:rgba(201,168,76,.3);}
+.cal-day.today{background:var(--gold);border-color:var(--gold);}
+.cal-day.has-event{border-color:rgba(201,168,76,.25);}
+.cal-day .dn{font-size:8.5px;letter-spacing:1px;color:var(--mist);text-transform:uppercase;}
+.cal-day .dd{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:var(--white);line-height:1.15;}
+.cal-day.today .dn,.cal-day.today .dd{color:var(--obs);}
+.cal-day .ddot{width:4px;height:4px;border-radius:50%;background:var(--gold);margin:3px auto 0;}
+.cal-day.today .ddot{background:var(--obs);}
+
+/* AI CHAT */
+.ai-chat{background:var(--carbon);border:1px solid rgba(255,255,255,.06);border-radius:var(--r2);display:flex;flex-direction:column;height:520px;}
+.ai-hdr{padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:12px;}
+.ai-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold-d),var(--gold));display:flex;align-items:center;justify-content:center;font-size:16px;}
+.ai-name-lbl{font-size:13.5px;font-weight:500;color:var(--white);}
+.ai-status{font-size:9.5px;color:var(--success);letter-spacing:1px;}
+.ai-msgs{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:14px;}
+.ai-msgs::-webkit-scrollbar{width:3px;}
+.ai-msgs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);}
+.msg{max-width:80%;}
+.msg.ai{align-self:flex-start;}
+.msg.user{align-self:flex-end;}
+.msg-bub{padding:11px 15px;border-radius:10px;font-size:12.5px;line-height:1.65;}
+.msg.ai .msg-bub{background:var(--graph);color:var(--silver);border:1px solid rgba(255,255,255,.06);border-radius:2px 10px 10px 10px;}
+.msg.user .msg-bub{background:rgba(201,168,76,.13);color:var(--white);border:1px solid rgba(201,168,76,.2);border-radius:10px 2px 10px 10px;}
+.msg-time{font-size:9.5px;color:var(--mist);margin-top:3px;padding:0 4px;}
+.msg.user .msg-time{text-align:right;}
+.ai-input{padding:14px 22px;border-top:1px solid rgba(255,255,255,.06);display:flex;gap:8px;}
+.ai-input input{flex:1;}
+.typing{display:flex;gap:4px;align-items:center;padding:4px 0;}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--mist);animation:bounce 1.4s infinite;}
+.typing span:nth-child(2){animation-delay:.2s;}
+.typing span:nth-child(3){animation-delay:.4s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.qa-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;}
+.qa-chip{padding:5px 13px;background:var(--gold-bg);border:1px solid rgba(201,168,76,.2);border-radius:20px;font-size:10.5px;color:var(--gold);cursor:pointer;transition:all .14s;user-select:none;}
+.qa-chip:hover{background:rgba(201,168,76,.15);transform:translateY(-1px);}
+
+/* DONUT */
+.donut-wrap{display:flex;align-items:center;gap:22px;}
+.donut-legend{flex:1;display:flex;flex-direction:column;gap:9px;}
+.leg-row{display:flex;align-items:center;gap:9px;}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.leg-lbl{font-size:11.5px;color:var(--silver);flex:1;}
+.leg-pct{font-size:11.5px;color:var(--white);font-weight:500;}
+
+/* MINI KPI SCORE */
+.score-ring{display:flex;align-items:center;justify-content:center;position:relative;}
+.score-inner{position:absolute;text-align:center;}
+.score-letter{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:500;color:var(--gold);line-height:1;}
+.score-sub{font-size:9.5px;color:var(--mist);letter-spacing:1px;text-transform:uppercase;}
+
+/* ECHÉANCES */
+.ech-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.ech-item:last-child{border-bottom:none;}
+.ech-date{min-width:50px;text-align:center;background:var(--graph);border-radius:8px;padding:7px 6px;}
+.ech-day{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);line-height:1;}
+.ech-mon{font-size:9px;color:var(--mist);letter-spacing:1px;text-transform:uppercase;}
+.ech-body{flex:1;}
+.ech-title{font-size:12.5px;font-weight:500;color:var(--white);margin-bottom:2px;}
+.ech-sub{font-size:11px;color:var(--mist);}
+.ech-urgent{background:rgba(224,85,85,.08);border:1px solid rgba(224,85,85,.15);border-radius:8px;padding:11px 14px;margin-bottom:8px;}
+
+/* CONTRACT */
+.contract-card{background:var(--graph);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:16px;margin-bottom:10px;transition:border-color .18s;}
+.contract-card:hover{border-color:rgba(201,168,76,.2);}
+.contract-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.contract-title{font-size:13.5px;font-weight:500;color:var(--white);}
+.contract-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.contract-field{font-size:11px;}
+.contract-field-lbl{color:var(--mist);margin-bottom:2px;}
+.contract-field-val{color:var(--silver);}
+.sign-zone{border:1px dashed rgba(201,168,76,.3);border-radius:8px;padding:20px;text-align:center;cursor:pointer;transition:all .18s;margin-top:14px;}
+.sign-zone:hover{border-color:var(--gold);background:var(--gold-bg);}
+.sign-zone .sign-icon{font-size:28px;margin-bottom:8px;}
+.sign-zone .sign-txt{font-size:12px;color:var(--mist);}
+.sign-zone .sign-cta{font-size:12px;color:var(--gold);font-weight:500;margin-top:4px;}
+
+/* ETAT LIEUX */
+.el-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+.el-zone{background:var(--graph);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:12px;text-align:center;cursor:pointer;transition:all .18s;}
+.el-zone:hover{border-color:rgba(201,168,76,.25);}
+.el-zone.ok{border-color:rgba(76,175,128,.3);background:rgba(76,175,128,.05);}
+.el-zone.dmg{border-color:rgba(224,85,85,.3);background:rgba(224,85,85,.05);}
+.el-zone-icon{font-size:22px;margin-bottom:6px;}
+.el-zone-lbl{font-size:10.5px;color:var(--silver);}
+.el-zone-status{font-size:9.5px;margin-top:3px;}
+.photo-upload{border:1px dashed rgba(255,255,255,.12);border-radius:8px;padding:16px;text-align:center;cursor:pointer;transition:all .18s;margin-top:10px;}
+.photo-upload:hover{border-color:rgba(201,168,76,.3);}
+
+/* PORTAIL */
+.portal-card{background:linear-gradient(135deg,var(--graph),var(--carbon));border:1px solid rgba(201,168,76,.15);border-radius:var(--r2);padding:24px;text-align:center;}
+.portal-icon{font-size:36px;margin-bottom:14px;}
+.portal-title{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);margin-bottom:6px;}
+.portal-desc{font-size:12px;color:var(--mist);margin-bottom:18px;line-height:1.7;}
+.portal-url{background:var(--graph);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:10px 14px;font-size:11.5px;color:var(--gold);letter-spacing:.5px;margin-bottom:16px;word-break:break-all;}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.overlay.open{display:flex;}
+.modal{background:var(--carbon);border:1px solid rgba(255,255,255,.08);border-radius:var(--r3);padding:30px;width:560px;max-width:92vw;max-height:88vh;overflow-y:auto;animation:fadeIn .2s ease;}
+.modal-lg{width:720px;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--white);margin-bottom:3px;}
+.modal-sub{font-size:11.5px;color:var(--mist);margin-bottom:22px;}
+.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.06);}
+.divider{height:1px;background:rgba(255,255,255,.05);margin:20px 0;}
+.section-lbl{font-size:9.5px;letter-spacing:2px;color:var(--gold-d);text-transform:uppercase;margin-bottom:14px;font-weight:500;}
+
+/* TOAST */
+#toast{position:fixed;bottom:28px;right:28px;background:var(--graph);border:1px solid rgba(201,168,76,.3);color:var(--white);padding:13px 20px;border-radius:8px;font-size:12.5px;z-index:10000;transform:translateY(70px);opacity:0;transition:all .28s;max-width:300px;line-height:1.5;}
+#toast.show{transform:translateY(0);opacity:1;}
+
+/* NOTIF DOT */
+.ndot{width:6px;height:6px;border-radius:50%;background:var(--danger);display:inline-block;margin-left:5px;vertical-align:middle;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* INLINE CHART — monthly bars */
+.month-bars{display:flex;align-items:flex-end;gap:5px;height:80px;}
+.mbar{flex:1;border-radius:3px 3px 0 0;transition:opacity .2s;cursor:pointer;position:relative;}
+.mbar:hover{opacity:.8;}
+.mbar-tip{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:var(--graph);border:1px solid rgba(255,255,255,.1);padding:4px 8px;border-radius:4px;font-size:10px;color:var(--white);white-space:nowrap;pointer-events:none;display:none;}
+.mbar:hover .mbar-tip{display:block;}
+.mbar-lbl{text-align:center;font-size:8.5px;color:var(--mist);margin-top:4px;}
+
+/* RESPONSIVE */
+@media(max-width:1180px){.stats-grid,.grid-4{grid-template-columns:repeat(2,1fr)}.veh-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.sidebar{width:62px}.brand,.tagline,.nav-item span,.nav-sec,.user-name,.user-role{display:none}.nav-item{justify-content:center;padding:13px}.main{margin-left:62px}.grid-2,.grid-3{grid-template-columns:1fr}.veh-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark"><div class="logo-diamond"></div><span class="brand">Prestige</span></div>
+    <div class="tagline">Fleet Management Pro</div>
+  </div>
+  <div class="nav-sec">Principal</div>
+  <div class="nav-item active" onclick="nav('dashboard',this)"><span class="nav-icon">◈</span><span>Tableau de bord</span></div>
+  <div class="nav-item" onclick="nav('parc',this)"><span class="nav-icon">◉</span><span>Parc véhicules</span></div>
+  <div class="nav-item" onclick="nav('reservations',this)"><span class="nav-icon">◷</span><span>Réservations<span class="ndot"></span></span></div>
+  <div class="nav-item" onclick="nav('clients',this)"><span class="nav-icon">◑</span><span>Clients VIP</span></div>
+  <div class="nav-sec">Gestion</div>
+  <div class="nav-item" onclick="nav('contrats',this)"><span class="nav-icon">✎</span><span>Contrats digitaux</span></div>
+  <div class="nav-item" onclick="nav('etatlieux',this)"><span class="nav-icon">◫</span><span>États des lieux</span></div>
+  <div class="nav-item" onclick="nav('portail',this)"><span class="nav-icon">⊙</span><span>Portail client</span></div>
+  <div class="nav-item" onclick="nav('finances',this)"><span class="nav-icon">◈</span><span>Finances</span></div>
+  <div class="nav-item" onclick="nav('sinistres',this)"><span class="nav-icon">◇</span><span>Sinistres & Risques</span></div>
+  <div class="nav-item" onclick="nav('assistant',this)"><span class="nav-icon">✦</span><span>Assistant IA</span></div>
+  <div class="sidebar-bottom">
+    <div class="user-row">
+      <div class="user-av">A</div>
+      <div><div class="user-name">Alexandre M.</div><div class="user-role">Directeur de parc</div></div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="page-title">Tableau de <em>bord</em></div>
+    <button class="btn btn-ghost btn-sm" onclick="toast('Rapport exporté en PDF ✓')">↓ Exporter</button>
+    <button class="btn btn-outline btn-sm" onclick="openM('m-reservation')">+ Réservation</button>
+    <button class="btn btn-gold btn-sm" onclick="openM('m-contract')">✎ Nouveau contrat</button>
+  </div>
+  <div class="content">
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<div class="page active" id="page-dashboard">
+
+  <!-- KPI ROW 1 -->
+  <div class="stats-grid mb24">
+    <div class="stat-card sc-gold">
+      <div class="sc-label">CA — Mars 2025</div>
+      <div class="sc-value">87<span class="unit">k €</span></div>
+      <div class="sc-delta">▲ +12% vs Février</div>
+    </div>
+    <div class="stat-card sc-green">
+      <div class="sc-label">Taux d'occupation</div>
+      <div class="sc-value">74<span class="unit">%</span></div>
+      <div class="sc-delta">▲ +8 pts vs mois passé</div>
+      <div class="prog"><div class="prog-fill" style="width:74%"></div></div>
+    </div>
+    <div class="stat-card sc-blue">
+      <div class="sc-label">Véhicules loués / dispo</div>
+      <div class="sc-value">18<span class="unit">/24</span></div>
+      <div class="sc-delta" style="color:var(--info)">6 disponibles · 0 en maintenance</div>
+    </div>
+    <div class="stat-card sc-gold">
+      <div class="sc-label">Score du mois</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:6px">
+        <div class="score-ring">
+          <svg width="62" height="62" viewBox="0 0 62 62">
+            <circle cx="31" cy="31" r="26" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="5"/>
+            <circle cx="31" cy="31" r="26" fill="none" stroke="#C9A84C" stroke-width="5" stroke-dasharray="138 164" stroke-dashoffset="41" transform="rotate(-90 31 31)"/>
+          </svg>
+          <div class="score-inner"><div class="score-letter">A</div><div class="score-sub">Perf.</div></div>
+        </div>
+        <div>
+          <div style="font-size:11.5px;color:var(--silver);margin-bottom:4px">Rentabilité : <span style="color:var(--success)">Bonne</span></div>
+          <div style="font-size:11.5px;color:var(--silver);margin-bottom:4px">Satisfaction : <span style="color:var(--gold)">4.8/5</span></div>
+          <div style="font-size:11.5px;color:var(--silver)">Sinistralité : <span style="color:var(--success)">Faible</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW -->
+  <div class="grid-2 mb24">
+    <!-- CA mensuel -->
+    <div class="card">
+      <div class="sec-hdr">
+        <div class="card-title">CA <em>mensuel 2025</em></div>
+        <div style="display:flex;gap:6px">
+          <span class="badge bg">T1 : 241k €</span>
+          <span class="badge bb">+18% vs 2024</span>
+        </div>
+      </div>
+      <div id="monthly-chart" style="display:flex;flex-direction:column;gap:0"></div>
+    </div>
+
+    <!-- CA journalier (7 derniers jours) -->
+    <div class="card">
+      <div class="sec-hdr">
+        <div class="card-title">CA <em>journalier</em></div>
+        <span style="font-size:11px;color:var(--mist)">7 derniers jours</span>
+      </div>
+      <div id="daily-chart-wrap">
+        <div class="month-bars" id="daily-bars"></div>
+        <div id="daily-labels" style="display:flex;gap:5px;margin-top:2px;"></div>
+      </div>
+      <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+        <div class="veh-stat"><div class="veh-stat-val" style="color:var(--gold)">3 840 €</div><div class="veh-stat-lbl">Moy / jour</div></div>
+        <div class="veh-stat"><div class="veh-stat-val" style="color:var(--success)">6 200 €</div><div class="veh-stat-lbl">Meilleur jour</div></div>
+        <div class="veh-stat"><div class="veh-stat-val" style="color:var(--info)">11</div><div class="veh-stat-lbl">Locations actives</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VÉHICULES STATUS + CALENDRIER -->
+  <div class="grid-2 mb24">
+    <div class="card">
+      <div class="sec-hdr">
+        <div class="card-title">État <em>flotte</em></div>
+        <div style="display:flex;gap:6px;font-size:11px">
+          <span style="color:var(--success)">● 6 dispo</span>
+          <span style="color:var(--gold)">● 18 loués</span>
+          <span style="color:var(--danger)">● 2 maint.</span>
+        </div>
+      </div>
+      <div id="fleet-status-bars"></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px">Planning <em>du jour</em></div>
+      <div class="cal-strip" id="cal-strip"></div>
+      <div class="timeline" id="today-timeline"></div>
+    </div>
+  </div>
+
+  <!-- ÉCHÉANCES + ALERTES -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Prochaines <em>échéances</em></div>
+      <div class="ech-urgent">
+        <div class="alert-title" style="color:var(--danger)">⚠ Urgentes — dans &lt; 7 jours</div>
+      </div>
+      <div id="echeances-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Alertes & <em>Opportunités</em></div>
+      <div id="alertes-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PARC ═══════════════ -->
+<div class="page" id="page-parc">
+  <div class="sec-hdr mb24">
+    <div class="card-title" style="font-size:22px">Parc <em>véhicules</em></div>
+    <div style="display:flex;gap:10px">
+      <select style="width:auto;padding:8px 12px">
+        <option>Tous les véhicules</option>
+        <option>Disponible</option><option>Loué</option><option>Maintenance</option>
+      </select>
+      <button class="btn btn-gold" onclick="openM('m-add-vehicle')">+ Ajouter véhicule</button>
+    </div>
+  </div>
+  <div class="veh-grid" id="veh-grid"></div>
+</div>
+
+<!-- ═══════════════ RÉSERVATIONS ═══════════════ -->
+<div class="page" id="page-reservations">
+  <div class="sec-hdr mb24">
+    <div class="card-title" style="font-size:22px">Réservations <em>& Planning</em></div>
+    <button class="btn btn-gold" onclick="openM('m-reservation')">+ Nouvelle</button>
+  </div>
+  <div class="card">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Client</th><th>Véhicule</th><th>Période</th><th>Lieu</th><th>Montant</th><th>Statut</th><th>Contrat</th><th>Actions</th></tr></thead>
+        <tbody id="resa-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CLIENTS VIP ═══════════════ -->
+<div class="page" id="page-clients">
+  <div class="sec-hdr mb24">
+    <div class="card-title" style="font-size:22px">Clients <em>VIP</em></div>
+    <div style="display:flex;gap:10px">
+      <select style="width:auto;padding:8px 12px" id="client-filter" onchange="renderClients()">
+        <option value="">Tous segments</option>
+        <option value="VVIP">VVIP</option>
+        <option value="Premium">Premium</option>
+        <option value="Corporate">Corporate</option>
+        <option value="Conciergerie">Conciergerie</option>
+      </select>
+      <button class="btn btn-gold" onclick="openM('m-add-client')">+ Nouveau client</button>
+    </div>
+  </div>
+  <div id="clients-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;"></div>
+</div>
+
+<!-- ═══════════════ CONTRATS ═══════════════ -->
+<div class="page" id="page-contrats">
+  <div class="sec-hdr mb24">
+    <div class="card-title" style="font-size:22px">Contrats <em>dématérialisés</em></div>
+    <button class="btn btn-gold" onclick="openM('m-contract')">+ Nouveau contrat</button>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="grid-4 mb16" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="stat-card sc-green"><div class="sc-label">Signés</div><div class="sc-value">38</div><div class="sc-delta">Ce mois</div></div>
+        <div class="stat-card sc-gold"><div class="sc-label">En attente</div><div class="sc-value">3</div><div class="sc-delta warn">Signature requise</div></div>
+        <div class="stat-card sc-blue"><div class="sc-label">Total actifs</div><div class="sc-value">18</div><div class="sc-delta" style="color:var(--info)">Locations en cours</div></div>
+        <div class="stat-card sc-red"><div class="sc-label">Expirés</div><div class="sc-value">2</div><div class="sc-delta neg">À archiver</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Contrats <em>en attente de signature</em></div>
+        <div id="contracts-pending"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Contrats <em>récents</em></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Réf.</th><th>Client</th><th>Véhicule</th><th>Période</th><th>Montant</th><th>Signature</th></tr></thead>
+          <tbody id="contracts-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ÉTAT DES LIEUX ═══════════════ -->
+<div class="page" id="page-etatlieux">
+  <div class="sec-hdr mb24">
+    <div class="card-title" style="font-size:22px">États des <em>lieux</em></div>
+    <button class="btn btn-gold" onclick="openM('m-el')">+ Nouvel état des lieux</button>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">État des lieux <em>en cours</em></div>
+      <div id="el-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Schéma de <em>contrôle</em></div>
+      <div style="background:var(--graph);border-radius:8px;padding:20px;text-align:center;margin-bottom:14px;">
+        <div style="font-size:10px;color:var(--mist);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px">Zones de contrôle — Cliquez pour indiquer l'état</div>
+        <div style="position:relative;width:200px;margin:0 auto;">
+          <div style="font-size:72px;line-height:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))">🚗</div>
+        </div>
+        <div class="el-grid" style="margin-top:14px">
+          <div class="el-zone ok" onclick="toggleELZone(this,'Avant gauche')"><div class="el-zone-icon">🔲</div><div class="el-zone-lbl">Avant G.</div><div class="el-zone-status" style="color:var(--success)">✓ RAS</div></div>
+          <div class="el-zone ok" onclick="toggleELZone(this,'Avant droit')"><div class="el-zone-icon">🔲</div><div class="el-zone-lbl">Avant D.</div><div class="el-zone-status" style="color:var(--success)">✓ RAS</div></div>
+          <div class="el-zone ok" onclick="toggleELZone(this,'Capot')"><div class="el-zone-icon">🔲</div><div class="el-zone-lbl">Capot</div><div class="el-zone-status" style="color:var(--success)">✓ RAS</div></div>
+          <div class="el-zone dmg" onclick="toggleELZone(this,'Flanc gauche')"><div class="el-zone-icon">⚠️</div><div class="el-zone-lbl">Flanc G.</div><div class="el-zone-status" style="color:var(--danger)">✗ Rayure</div></div>
+          <div class="el-zone ok" onclick="toggleELZone(this,'Toit')"><div class="el-zone-icon">🔲</div><div class="el-zone-lbl">Toit</div><div class="el-zone-status" style="color:var(--success)">✓ RAS</div></div>
+          <div class="el-zone ok" onclick="toggleELZone(this,'Flanc droit')"><div class="el-zone-icon">🔲</div><div class="el-zone-lbl">Flanc D.</div><div class="el-zone-status" style="color:var(--success)">✓ RAS</div></div>
+          <div class="el-zone ok" onclick="toggleELZone(this,'Arrière gauche')"><div class="el-zone-icon">🔲</div><div class="el-zone-lbl">Arrière G.</div><div class="el-zone-status" style="color:var(--success)">✓ RAS</div></div>
+          <div class="el-zone ok" onclick="toggleELZone(this,'Coffre')"><div class="el-zone-icon">🔲</div><div class="el-zone-lbl">Coffre</div><div class="el-zone-status" style="color:var(--success)">✓ RAS</div></div>
+          <div class="el-zone ok" onclick="toggleELZone(this,'Arrière droit')"><div class="el-zone-icon">🔲</div><div class="el-zone-lbl">Arrière D.</div><div class="el-zone-status" style="color:var(--success)">✓ RAS</div></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+        <div class="form-group" style="margin-bottom:0"><label>Kilométrage relevé</label><input type="number" placeholder="Ex: 12 450 km"></div>
+        <div class="form-group" style="margin-bottom:0"><label>Niveau carburant</label><select><option>Plein</option><option>3/4</option><option>1/2</option><option>1/4</option><option>Réserve</option></select></div>
+      </div>
+      <div class="form-group"><label>Observations</label><textarea placeholder="Notes sur l'état général, carrosserie, intérieur, équipements..."></textarea></div>
+      <div class="photo-upload" onclick="toast('Module photo ouvert — Prenez vos photos')"><div style="font-size:22px;margin-bottom:6px">📷</div><div style="font-size:12px;color:var(--mist)">Ajouter des photos</div><div style="font-size:11px;color:var(--gold);margin-top:3px">Glissez ou cliquez pour uploader</div></div>
+      <div class="modal-footer" style="padding-top:14px;border-top:1px solid rgba(255,255,255,.05)">
+        <button class="btn btn-ghost">Enregistrer brouillon</button>
+        <button class="btn btn-gold" onclick="toast('État des lieux validé et envoyé au client ✓')">Valider & Envoyer au client</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PORTAIL CLIENT ═══════════════ -->
+<div class="page" id="page-portail">
+  <div class="sec-hdr mb24">
+    <div class="card-title" style="font-size:22px">Portail <em>client</em></div>
+    <button class="btn btn-gold" onclick="toast('Invitation envoyée par email ✓')">+ Inviter un client</button>
+  </div>
+  <div class="grid-3 mb24">
+    <div class="portal-card">
+      <div class="portal-icon">🔗</div>
+      <div class="portal-title">Espace client sécurisé</div>
+      <div class="portal-desc">Vos clients accèdent à leurs réservations, contrats, états des lieux et factures en un clic depuis leur espace personnel.</div>
+      <div class="portal-url">prestige-fleet.app/client/portal</div>
+      <button class="btn btn-outline" style="width:100%" onclick="toast('Lien copié ✓')">Copier le lien</button>
+    </div>
+    <div class="portal-card">
+      <div class="portal-icon">📱</div>
+      <div class="portal-title">Accès mobile</div>
+      <div class="portal-desc">Interface responsive optimisée pour smartphone. Le client reçoit un SMS avec son code d'accès unique à chaque réservation.</div>
+      <div class="portal-url">prestige-fleet.app/m/VVIP-2025</div>
+      <button class="btn btn-outline" style="width:100%" onclick="toast('QR Code généré ✓')">Générer QR Code</button>
+    </div>
+    <div class="portal-card">
+      <div class="portal-icon">⚙️</div>
+      <div class="portal-title">Personnalisation</div>
+      <div class="portal-desc">Adaptez l'identité visuelle du portail (logo, couleurs, domaine) pour une expérience 100% branded pour vos clients.</div>
+      <div class="portal-url">Domaine personnalisé activé</div>
+      <button class="btn btn-outline" style="width:100%" onclick="toast('Paramètres portail ouverts')">Configurer</button>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Fonctionnalités <em>portail</em></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="alert alert-green"><div class="alert-title" style="color:var(--success)">✓ Mes réservations en cours et historique</div><div class="alert-body">Consultation et suivi en temps réel de chaque location</div></div>
+        <div class="alert alert-green"><div class="alert-title" style="color:var(--success)">✓ Signature électronique des contrats</div><div class="alert-body">Signature certifiée, valeur juridique conforme eIDAS</div></div>
+        <div class="alert alert-green"><div class="alert-title" style="color:var(--success)">✓ Consultation des états des lieux</div><div class="alert-body">Photos, commentaires et signatures accessibles 24/7</div></div>
+        <div class="alert alert-green"><div class="alert-title" style="color:var(--success)">✓ Téléchargement des factures</div><div class="alert-body">PDF certifiés téléchargeables à tout moment</div></div>
+        <div class="alert alert-blue"><div class="alert-title" style="color:var(--info)">◎ Paiement sécurisé en ligne</div><div class="alert-body">Caution par empreinte CB, acompte ou paiement intégral</div></div>
+        <div class="alert alert-gold"><div class="alert-title" style="color:var(--gold)">★ Préférences & profil personnel</div><div class="alert-body">Gestion des préférences véhicules, services et communications</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Accès <em>actifs</em></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Client</th><th>Dernière connexion</th><th>Docs en attente</th><th>Statut</th></tr></thead>
+          <tbody>
+            <tr><td><div class="td-primary">Khalid Al-Rashid</div></td><td>Il y a 2h</td><td><span class="badge br">1 contrat</span></td><td><span class="badge bb">Actif</span></td></tr>
+            <tr><td><div class="td-primary">Jessica Chen</div></td><td>Hier</td><td>—</td><td><span class="badge bb">Actif</span></td></tr>
+            <tr><td><div class="td-primary">Conciergerie Élysées</div></td><td>Il y a 3h</td><td>—</td><td><span class="badge bb">Actif</span></td></tr>
+            <tr><td><div class="td-primary">Marco Moretti</div></td><td>Il y a 5 jours</td><td><span class="badge bw">1 EL</span></td><td><span class="badge bg">En attente</span></td></tr>
+            <tr><td><div class="td-primary">Louis Dupont</div></td><td>Il y a 2 jours</td><td>—</td><td><span class="badge bb">Actif</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FINANCES ═══════════════ -->
+<div class="page" id="page-finances">
+  <div class="card-title" style="font-size:22px;margin-bottom:24px">Finances & <em>Rentabilité</em></div>
+  <div class="stats-grid mb24">
+    <div class="stat-card sc-gold"><div class="sc-label">Revenus T1 2025</div><div class="sc-value">241<span class="unit">k €</span></div><div class="sc-delta">▲ +18% vs T1 2024</div></div>
+    <div class="stat-card sc-green"><div class="sc-label">Marge opérationnelle</div><div class="sc-value">38<span class="unit">%</span></div><div class="sc-delta">▲ +3 pts</div></div>
+    <div class="stat-card sc-blue"><div class="sc-label">Coûts opérationnels</div><div class="sc-value">149<span class="unit">k €</span></div><div class="sc-delta neg">▲ +6%</div></div>
+    <div class="stat-card sc-red"><div class="sc-label">Pertes sinistres</div><div class="sc-value">8<span class="unit">k €</span></div><div class="sc-delta neg">▲ +2k vs obj.</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Répartition des <em>charges</em></div>
+      <div class="donut-wrap" style="margin-top:10px">
+        <svg width="130" height="130" viewBox="0 0 130 130">
+          <circle cx="65" cy="65" r="52" fill="none" stroke="#252530" stroke-width="22"/>
+          <circle cx="65" cy="65" r="52" fill="none" stroke="#C9A84C" stroke-width="22" stroke-dasharray="130 196" stroke-dashoffset="49" transform="rotate(-90 65 65)"/>
+          <circle cx="65" cy="65" r="52" fill="none" stroke="#5588CC" stroke-width="22" stroke-dasharray="72 254" stroke-dashoffset="-81" transform="rotate(-90 65 65)"/>
+          <circle cx="65" cy="65" r="52" fill="none" stroke="#4CAF80" stroke-width="22" stroke-dasharray="50 276" stroke-dashoffset="-153" transform="rotate(-90 65 65)"/>
+          <circle cx="65" cy="65" r="52" fill="none" stroke="#E05555" stroke-width="22" stroke-dasharray="28 298" stroke-dashoffset="-203" transform="rotate(-90 65 65)"/>
+          <text x="65" y="61" text-anchor="middle" fill="#F5F5FA" font-size="18" font-family="Cormorant Garamond" font-weight="500">38%</text>
+          <text x="65" y="76" text-anchor="middle" fill="#8888A0" font-size="10" font-family="DM Sans">marge</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="leg-row"><div class="leg-dot" style="background:var(--gold)"></div><span class="leg-lbl">Dépréciation / Acq.</span><span class="leg-pct">40%</span></div>
+          <div class="leg-row"><div class="leg-dot" style="background:var(--info)"></div><span class="leg-lbl">Assurances</span><span class="leg-pct">22%</span></div>
+          <div class="leg-row"><div class="leg-dot" style="background:var(--success)"></div><span class="leg-lbl">Maintenance</span><span class="leg-pct">16%</span></div>
+          <div class="leg-row"><div class="leg-dot" style="background:var(--danger)"></div><span class="leg-lbl">Sinistres</span><span class="leg-pct">9%</span></div>
+          <div class="leg-row"><div class="leg-dot" style="background:var(--mist)"></div><span class="leg-lbl">Autres</span><span class="leg-pct">13%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Revenus <em>par véhicule</em></div>
+      <div class="bar-chart" id="finance-bars"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SINISTRES ═══════════════ -->
+<div class="page" id="page-sinistres">
+  <div class="sec-hdr mb24">
+    <div class="card-title" style="font-size:22px">Sinistres & <em>Risques</em></div>
+    <button class="btn btn-danger" onclick="openM('m-sinistre')">⚠ Déclarer</button>
+  </div>
+  <div class="grid-2 mb24">
+    <div class="stat-card sc-red"><div class="sc-label">Ouverts</div><div class="sc-value" style="font-size:48px;margin-top:6px">2</div><div class="sc-delta neg">12 400 € estimés</div></div>
+    <div class="stat-card sc-gold"><div class="sc-label">Score risque flotte</div><div class="sc-value" style="font-size:48px;margin-top:6px">B+</div><div class="sc-delta">2 sinistres / 12 mois</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Historique <em>sinistres</em></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Réf.</th><th>Véhicule</th><th>Date</th><th>Type</th><th>Responsable</th><th>Coût estimé</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td><div class="td-primary">SIN-2025-008</div></td><td>Lamborghini Urus</td><td>15 Mar.</td><td>Accrochage parking</td><td>Locataire</td><td class="td-gold">4 200 €</td><td><span class="badge bg">En cours</span></td></tr>
+          <tr><td><div class="td-primary">SIN-2025-007</div></td><td>McLaren 720S</td><td>08 Mar.</td><td>Rayure carrosserie</td><td>Locataire</td><td class="td-gold">8 200 €</td><td><span class="badge bg">En cours</span></td></tr>
+          <tr><td><div class="td-primary">SIN-2025-003</div></td><td>Rolls-Royce Ghost</td><td>12 Jan.</td><td>Dommage intérieur</td><td>Locataire</td><td>1 800 €</td><td><span class="badge bb">Clôturé</span></td></tr>
+          <tr><td><div class="td-primary">SIN-2024-019</div></td><td>Ferrari Roma</td><td>20 Nov.</td><td>Jante endommagée</td><td>Tiers</td><td>650 €</td><td><span class="badge bb">Clôturé</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ASSISTANT IA ═══════════════ -->
+<div class="page" id="page-assistant">
+  <div class="card-title" style="font-size:22px;margin-bottom:20px">Assistant <em>IA Prestige</em></div>
+  <div class="grid-2">
+    <div>
+      <div class="ai-chat">
+        <div class="ai-hdr">
+          <div class="ai-av">✦</div>
+          <div><div class="ai-name-lbl">Assistant Prestige</div><div class="ai-status">● EN LIGNE</div></div>
+        </div>
+        <div class="ai-msgs" id="ai-msgs">
+          <div class="msg ai"><div class="msg-bub">Bonjour ! Je suis votre conseiller spécialisé en gestion de flotte premium. Je peux vous aider sur la tarification, la fidélisation VVIP, les contrats, les états des lieux, la réglementation ou la rentabilité. Comment puis-je vous assister ?</div><div class="msg-time">Maintenant</div></div>
+        </div>
+        <div class="ai-input">
+          <input type="text" id="ai-in" placeholder="Posez votre question..." onkeydown="if(event.key==='Enter')sendAI()">
+          <button class="btn btn-gold btn-sm" onclick="sendAI()">Envoyer</button>
+        </div>
+      </div>
+      <div class="qa-chips">
+        <div class="qa-chip" onclick="askAI('Comment optimiser mon taux d\'occupation en basse saison ?')">Taux occupation</div>
+        <div class="qa-chip" onclick="askAI('Comment fixer le tarif pour Monaco GP ?')">Tarification Monaco</div>
+        <div class="qa-chip" onclick="askAI('Quelles assurances pour une flotte luxe ?')">Assurances</div>
+        <div class="qa-chip" onclick="askAI('Comment fidéliser un client VVIP ?')">Fidélisation VIP</div>
+        <div class="qa-chip" onclick="askAI('Réglementation contrat de location luxe ?')">Réglementation</div>
+        <div class="qa-chip" onclick="askAI('Stratégie prix haute saison été 2025 ?')">Stratégie été</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="card-title" style="font-size:16px">Analyses <em>rapides</em></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn btn-outline" style="text-align:left" onclick="askAI('Génère un rapport de performance de ma flotte ce mois-ci avec des recommandations')">◈ Rapport performance du mois</button>
+          <button class="btn btn-outline" style="text-align:left" onclick="askAI('Quels véhicules sont sous-rentabilisés dans mon parc et comment améliorer ?')">◉ Identifier véhicules sous-rentables</button>
+          <button class="btn btn-outline" style="text-align:left" onclick="askAI('Stratégie tarifaire optimale pour Monaco GP et Cannes Film Festival')">◷ Stratégie événements premium</button>
+          <button class="btn btn-outline" style="text-align:left" onclick="askAI('Rédige un contrat de location type pour un véhicule de luxe avec toutes les clauses importantes')">✎ Rédiger un contrat type</button>
+          <button class="btn btn-outline" style="text-align:left" onclick="askAI('Comment réaliser un état des lieux professionnel et opposable ?')">◫ Guide état des lieux</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="font-size:16px">Conseils du <em>jour</em></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="alert alert-gold"><div class="alert-title" style="color:var(--gold)">TARIFICATION</div><div class="alert-body">Monaco GP dans 14 jours. Recommandé : +35-50% sur vos tarifs weekend haute gamme.</div></div>
+          <div class="alert alert-green"><div class="alert-title" style="color:var(--success)">OPPORTUNITÉ</div><div class="alert-body">3 demandes non abouties cette semaine. Un suivi personnalisé peut convertir +40%.</div></div>
+          <div class="alert alert-blue"><div class="alert-title" style="color:var(--info)">CONTRAT</div><div class="alert-body">2 contrats non signés depuis 48h. Relance automatique recommandée.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ═══ MODALS ═══ -->
+<div class="overlay" id="m-reservation" onclick="if(event.target===this)closeM('m-reservation')">
+  <div class="modal">
+    <div class="modal-title">Nouvelle réservation</div>
+    <div class="modal-sub">Créer une location avec génération automatique du contrat</div>
+    <div class="form-row"><div class="form-group"><label>Client</label><input id="r-client" placeholder="Nom du client"></div><div class="form-group"><label>Téléphone</label><input placeholder="+33 6 00 00 00 00"></div></div>
+    <div class="form-group"><label>Véhicule</label><select id="r-veh"><option>Rolls-Royce Phantom</option><option>Lamborghini Urus</option><option>Bentley Continental GT</option><option>Ferrari SF90 Stradale</option><option>McLaren 720S</option><option>Porsche 911 Turbo S</option></select></div>
+    <div class="form-row"><div class="form-group"><label>Début</label><input type="datetime-local" id="r-start"></div><div class="form-group"><label>Fin</label><input type="datetime-local" id="r-end"></div></div>
+    <div class="form-group"><label>Lieu de prise en charge</label><input placeholder="Ex: CDG Terminal 2E, Hôtel George V..."></div>
+    <div class="form-row"><div class="form-group"><label>Montant (€)</label><input type="number" id="r-amt" placeholder="0"></div><div class="form-group"><label>Caution (€)</label><input type="number" placeholder="5000"></div></div>
+    <div class="form-group"><label>Services additionnels</label><select><option>Livraison seule</option><option>Livraison + Chauffeur inclus</option><option>Livraison + Carburant offert</option><option>Pack VVIP complet</option></select></div>
+    <div class="form-group"><label>Notes chauffeur</label><textarea placeholder="Instructions particulières, préférences client, accès..."></textarea></div>
+    <div style="background:var(--graph);border-radius:8px;padding:12px 14px;font-size:12px;color:var(--mist);margin-bottom:4px">✎ Un contrat dématérialisé sera automatiquement généré et envoyé au client pour signature électronique.</div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeM('m-reservation')">Annuler</button><button class="btn btn-gold" onclick="closeM('m-reservation');toast('Réservation confirmée + contrat envoyé pour signature ✓')">Confirmer & Envoyer contrat</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="m-contract" onclick="if(event.target===this)closeM('m-contract')">
+  <div class="modal modal-lg">
+    <div class="modal-title">Nouveau contrat dématérialisé</div>
+    <div class="modal-sub">Génération et envoi pour signature électronique — Valeur juridique eIDAS</div>
+    <div class="section-lbl">Informations contrat</div>
+    <div class="form-row"><div class="form-group"><label>Type de contrat</label><select><option>Location courte durée (1-7j)</option><option>Location longue durée (+7j)</option><option>Location avec chauffeur</option><option>Location événementielle</option></select></div><div class="form-group"><label>Numéro de référence</label><input value="CTR-2025-041" readonly style="color:var(--gold)"></div></div>
+    <div class="section-lbl" style="margin-top:4px">Locataire</div>
+    <div class="form-row3"><div class="form-group"><label>Nom complet</label><input placeholder="Prénom Nom"></div><div class="form-group"><label>Email</label><input type="email" placeholder="email@domaine.com"></div><div class="form-group"><label>Téléphone</label><input placeholder="+33..."></div></div>
+    <div class="form-row"><div class="form-group"><label>N° permis de conduire</label><input placeholder="123456789012"></div><div class="form-group"><label>Date d'expiration permis</label><input type="date"></div></div>
+    <div class="section-lbl" style="margin-top:4px">Véhicule & conditions</div>
+    <div class="form-row"><div class="form-group"><label>Véhicule</label><select><option>Rolls-Royce Phantom — AA-001-BB</option><option>Lamborghini Urus — BB-002-CC</option><option>Bentley Continental — CC-003-DD</option></select></div><div class="form-group"><label>Kilométrage inclus</label><input placeholder="300 km/jour"></div></div>
+    <div class="form-row3"><div class="form-group"><label>Montant total</label><input type="number" placeholder="€"></div><div class="form-group"><label>Caution</label><input type="number" placeholder="€"></div><div class="form-group"><label>Mode de paiement</label><select><option>CB en ligne</option><option>Virement</option><option>Chèque</option></select></div></div>
+    <div class="section-lbl" style="margin-top:4px">Envoi pour signature</div>
+    <div style="display:flex;gap:10px">
+      <div style="flex:1;background:var(--graph);border-radius:8px;padding:14px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.07)" onclick="toast('Contrat envoyé par email ✓')"><div style="font-size:22px;margin-bottom:6px">📧</div><div style="font-size:12px;color:var(--silver)">Envoi par email</div></div>
+      <div style="flex:1;background:var(--graph);border-radius:8px;padding:14px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.07)" onclick="toast('SMS de signature envoyé ✓')"><div style="font-size:22px;margin-bottom:6px">📱</div><div style="font-size:12px;color:var(--silver)">Envoi par SMS</div></div>
+      <div style="flex:1;background:var(--graph);border-radius:8px;padding:14px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.07)" onclick="toast('Lien de signature copié ✓')"><div style="font-size:22px;margin-bottom:6px">🔗</div><div style="font-size:12px;color:var(--silver)">Lien direct</div></div>
+      <div style="flex:1;background:var(--graph);border-radius:8px;padding:14px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.07)" onclick="toast('QR Code généré ✓')"><div style="font-size:22px;margin-bottom:6px">◻</div><div style="font-size:12px;color:var(--silver)">QR Code</div></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeM('m-contract')">Annuler</button><button class="btn btn-outline" onclick="toast('PDF prévisualisé')">Prévisualiser PDF</button><button class="btn btn-gold" onclick="closeM('m-contract');toast('Contrat CTR-2025-041 généré et envoyé ✓')">Générer & Envoyer</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="m-add-vehicle" onclick="if(event.target===this)closeM('m-add-vehicle')">
+  <div class="modal modal-lg">
+    <div class="modal-title">Ajouter un véhicule</div>
+    <div class="modal-sub">Fiche complète du véhicule</div>
+    <div class="section-lbl">Identification</div>
+    <div class="form-row3"><div class="form-group"><label>Marque</label><input placeholder="Rolls-Royce, Ferrari..."></div><div class="form-group"><label>Modèle</label><input placeholder="Phantom, SF90..."></div><div class="form-group"><label>Année</label><input type="number" placeholder="2024"></div></div>
+    <div class="form-row"><div class="form-group"><label>Immatriculation</label><input placeholder="AB-123-CD"></div><div class="form-group"><label>N° de châssis (VIN)</label><input placeholder="VF1..."></div></div>
+    <div class="form-row3"><div class="form-group"><label>Couleur</label><input placeholder="Noir obsidien..."></div><div class="form-group"><label>Carburant</label><select><option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option></select></div><div class="form-group"><label>Boîte</label><select><option>Automatique</option><option>Manuelle</option></select></div></div>
+    <div class="divider"></div>
+    <div class="section-lbl">Kilométrage & Technique</div>
+    <div class="form-row3"><div class="form-group"><label>Km actuels</label><input type="number" placeholder="12 450"></div><div class="form-group"><label>Km franchise/jour</label><input type="number" placeholder="300"></div><div class="form-group"><label>Surcoût km sup. (€/km)</label><input type="number" placeholder="3.50"></div></div>
+    <div class="divider"></div>
+    <div class="section-lbl">Financier</div>
+    <div class="form-row3"><div class="form-group"><label>Prix achat (€)</label><input type="number" placeholder="0"></div><div class="form-group"><label>Tarif location/jour (€)</label><input type="number" placeholder="0"></div><div class="form-group"><label>Caution standard (€)</label><input type="number" placeholder="5000"></div></div>
+    <div class="divider"></div>
+    <div class="section-lbl">Entretien & Contrôles</div>
+    <div class="form-row"><div class="form-group"><label>Date prochaine révision</label><input type="date"></div><div class="form-group"><label>Km prochaine révision</label><input type="number" placeholder="20000"></div></div>
+    <div class="form-row"><div class="form-group"><label>Date prochaine CT</label><input type="date"></div><div class="form-group"><label>Date expiration assurance</label><input type="date"></div></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeM('m-add-vehicle')">Annuler</button><button class="btn btn-gold" onclick="closeM('m-add-vehicle');toast('Véhicule ajouté au parc ✓')">Ajouter au parc</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="m-add-client" onclick="if(event.target===this)closeM('m-add-client')">
+  <div class="modal modal-lg">
+    <div class="modal-title">Nouveau client VIP</div>
+    <div class="modal-sub">Profil client complet</div>
+    <div class="section-lbl">Identité</div>
+    <div class="form-row3"><div class="form-group"><label>Prénom</label><input placeholder="Alexandre"></div><div class="form-group"><label>Nom</label><input placeholder="Martin"></div><div class="form-group"><label>Segment</label><select><option>VVIP</option><option>Premium</option><option>Corporate</option><option>Conciergerie</option></select></div></div>
+    <div class="section-lbl" style="margin-top:2px">Coordonnées</div>
+    <div class="form-row"><div class="form-group"><label>Email principal</label><input type="email" placeholder="client@email.com"></div><div class="form-group"><label>Téléphone</label><input type="tel" placeholder="+33 6 00 00 00 00"></div></div>
+    <div class="form-row"><div class="form-group"><label>Email secondaire</label><input type="email" placeholder="backup@email.com"></div><div class="form-group"><label>WhatsApp</label><input placeholder="+33 6 00 00 00 00"></div></div>
+    <div class="section-lbl" style="margin-top:2px">Localisation</div>
+    <div class="form-row"><div class="form-group"><label>Ville de résidence</label><input placeholder="Paris, Monaco, Dubai..."></div><div class="form-group"><label>Pays</label><input placeholder="France"></div></div>
+    <div class="form-group"><label>Adresse de livraison préférentielle</label><input placeholder="Hôtel, résidence, aéroport préféré..."></div>
+    <div class="section-lbl" style="margin-top:2px">Préférences véhicules</div>
+    <div class="form-row"><div class="form-group"><label>Types préférés</label><input placeholder="Berlines prestige, SUV luxe, Sportives..."></div><div class="form-group"><label>Marques favorites</label><input placeholder="Rolls-Royce, Bentley..."></div></div>
+    <div class="section-lbl" style="margin-top:2px">Préférences services</div>
+    <div class="form-row3"><div class="form-group"><label>Chauffeur</label><select><option>Toujours</option><option>Sur demande</option><option>Jamais</option></select></div><div class="form-group"><label>Langue préférée</label><select><option>Français</option><option>Anglais</option><option>Arabe</option><option>Russe</option><option>Mandarin</option></select></div><div class="form-group"><label>Communication</label><select><option>WhatsApp</option><option>Email</option><option>Appel direct</option><option>Via conciergerie</option></select></div></div>
+    <div class="form-group"><label>Notes & Préférences spéciales</label><textarea placeholder="Parfum habitacle, eau minérale, musique, habitudes particulières, anniversaires..."></textarea></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeM('m-add-client')">Annuler</button><button class="btn btn-gold" onclick="closeM('m-add-client');toast('Client VIP ajouté + accès portail envoyé ✓')">Créer profil & inviter portail</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="m-el" onclick="if(event.target===this)closeM('m-el')">
+  <div class="modal">
+    <div class="modal-title">Nouvel état des lieux</div>
+    <div class="modal-sub">Départ ou retour — Archivage horodaté et géolocalisé</div>
+    <div class="form-row"><div class="form-group"><label>Réservation</label><select><option>RES-2025-041 — Al-Rashid / Phantom</option><option>RES-2025-040 — Chen / Urus</option></select></div><div class="form-group"><label>Type</label><select><option>État des lieux de départ</option><option>État des lieux de retour</option></select></div></div>
+    <div class="form-row"><div class="form-group"><label>Date & heure</label><input type="datetime-local"></div><div class="form-group"><label>Agent responsable</label><input value="Alexandre M." readonly></div></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeM('m-el')">Annuler</button><button class="btn btn-gold" onclick="closeM('m-el');nav('etatlieux',null);toast('État des lieux créé ✓')">Créer & Remplir</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="m-sinistre" onclick="if(event.target===this)closeM('m-sinistre')">
+  <div class="modal">
+    <div class="modal-title">Déclarer un sinistre</div>
+    <div class="modal-sub">Enregistrement et transmission à l'assurance</div>
+    <div class="form-group"><label>Véhicule</label><select><option>Rolls-Royce Phantom</option><option>Lamborghini Urus</option><option>Bentley Continental GT</option><option>Ferrari SF90</option></select></div>
+    <div class="form-group"><label>Type de sinistre</label><select><option>Accrochage / Collision</option><option>Rayure carrosserie</option><option>Bris de glace</option><option>Dommage intérieur</option><option>Vol</option><option>Autre</option></select></div>
+    <div class="form-row"><div class="form-group"><label>Date</label><input type="date"></div><div class="form-group"><label>Coût estimé (€)</label><input type="number"></div></div>
+    <div class="form-group"><label>Responsable</label><select><option>Locataire</option><option>Tiers</option><option>Cause naturelle</option><option>Indéterminé</option></select></div>
+    <div class="form-group"><label>Description</label><textarea placeholder="Circonstances, témoins, constat..."></textarea></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="closeM('m-sinistre')">Annuler</button><button class="btn btn-danger" onclick="closeM('m-sinistre');toast('Sinistre déclaré — Réf. SIN-2025-009 ✓')">Enregistrer</button></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ─── DATA ───
+const MONTHS = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Aoû','Sep','Oct','Nov','Déc'];
+const CA_MONTHLY = [72,68,87,null,null,null,null,null,null,null,null,null];
+const CA_DAILY = [2800,4100,3600,6200,3200,4800,3900];
+const DAYS_SHORT = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+
+const VEHICLES = [
+  {name:'Rolls-Royce',model:'Phantom VIII · 2024',icon:'🚗',price:1800,status:'Loué',statusCls:'bg',occ:88,km:8240,km_limit:250,ct:'15 Sep 2025',rev:'30 Avr 2025',ins:'30 Sep 2025',color:'Noir Diamant',fuel:'Essence',power:'571 ch',seats:5,value:420000,revenue:52000,caution:8000},
+  {name:'Lamborghini',model:'Urus S · 2023',icon:'🏎️',price:950,status:'Disponible',statusCls:'bb',occ:72,km:12450,km_limit:300,ct:'10 Juin 2025',rev:'15 Mai 2025',ins:'30 Jun 2025',color:'Giallo Orion',fuel:'Essence',power:'666 ch',seats:5,value:280000,revenue:34000,caution:6000},
+  {name:'Bentley',model:'Continental GT · 2024',icon:'🚗',price:1200,status:'Disponible',statusCls:'bb',occ:65,km:5800,km_limit:250,ct:'20 Nov 2025',rev:'20 Juin 2025',ins:'31 Oct 2025',color:'Glacier White',fuel:'Essence',power:'542 ch',seats:4,value:250000,revenue:28000,caution:6000},
+  {name:'Ferrari',model:'SF90 Stradale · 2023',icon:'🏎️',price:2200,status:'Maintenance',statusCls:'br',occ:55,km:7600,km_limit:200,ct:'05 Jul 2025',rev:'22 Mar 2025',ins:'30 Jun 2025',color:'Rosso Corsa',fuel:'Hybride',power:'1000 ch',seats:2,value:520000,revenue:24000,caution:10000},
+  {name:'McLaren',model:'720S · 2022',icon:'🏎️',price:1500,status:'Loué',statusCls:'bg',occ:60,km:18900,km_limit:200,ct:'12 Août 2025',rev:'10 Avr 2025',ins:'31 Jul 2025',color:'Papaya Spark',fuel:'Essence',power:'720 ch',seats:2,value:320000,revenue:22000,caution:8000},
+  {name:'Porsche',model:'911 Turbo S · 2024',icon:'🚗',price:700,status:'Disponible',statusCls:'bb',occ:82,km:4200,km_limit:350,ct:'18 Dec 2025',rev:'18 Jun 2025',ins:'31 Nov 2025',color:'Argent GT',fuel:'Essence',power:'650 ch',seats:4,value:210000,revenue:18000,caution:5000},
+];
+
+const RESERVATIONS = [
+  {client:'M. Al-Rashid',vehicle:'Rolls-Royce Phantom',period:'21-24 Mar.',lieu:'CDG T2E',amount:'5 400 €',status:'En cours',sc:'bg',contract:'Signé'},
+  {client:'Mme Chen',vehicle:'Lamborghini Urus',period:'21-23 Mar.',lieu:'George V',amount:'1 900 €',status:'Confirmée',sc:'bi',contract:'Signé'},
+  {client:'M. Dupont',vehicle:'Bentley Continental',period:'21 Mar.',lieu:'Élysées',amount:'1 200 €',status:'Prête',sc:'bb',contract:'Signé'},
+  {client:'Conciergerie Hôtel XX',vehicle:'Ferrari SF90',period:'28-30 Mar.',lieu:'Ritz',amount:'4 400 €',status:'En attente',sc:'bm',contract:'Non signé'},
+  {client:'M. Moretti',vehicle:'McLaren 720S',period:'25-27 Mar.',lieu:'Monaco',amount:'4 500 €',status:'Confirmée',sc:'bi',contract:'Signé'},
+  {client:'Mme Beaumont',vehicle:'Porsche 911',period:'22 Mar.',lieu:'Neuilly',amount:'700 €',status:'Confirmée',sc:'bi',contract:'Signé'},
+];
+
+const CLIENTS = [
+  {name:'Khalid Al-Rashid',initials:'KA',color:'#8A6B28',seg:'VVIP',email:'k.alrashid@alrashid.ae',phone:'+971 50 123 4567',whatsapp:'+971 50 123 4567',city:'Dubai',country:'EAU',addr:'Burj Al Arab · CDG T2E',prefs:['Rolls-Royce Phantom','Bentley Mulsanne','Classe S'],services:['Chauffeur inclus','Parfum Oud','Eau Volvic'],lang:'Arabe / Anglais',com:'WhatsApp',locations:18,revenue:'94 000 €',panier:'5 222 €',notes:'Client VVIP. Parfum habitacle Oud obligatoire. Appel de bienvenue J-1 par le directeur.'},
+  {name:'Jessica Chen',initials:'JC',color:'#1a5090',seg:'Premium',email:'j.chen@chengroup.hk',phone:'+33 6 45 23 87 61',whatsapp:'+852 9876 5432',city:'Paris (résid.) / Hong Kong',country:'France',addr:'Hôtel Le Bristol Paris',prefs:['Lamborghini Urus','Porsche Cayenne','Bentley Bentayga'],services:['Livraison hôtel','Siège enfant','Carburant offert'],lang:'Mandarin / Anglais',com:'Email',locations:9,revenue:'38 500 €',panier:'4 278 €',notes:'Aime les SUV sportifs. Toujours avec siège enfant en option. Facture entreprise HK.'},
+  {name:'Louis Dupont',initials:'LD',color:'#2d8a5a',seg:'Corporate',email:'l.dupont@dupont-partners.fr',phone:'+33 6 12 34 56 78',whatsapp:'+33 6 12 34 56 78',city:'Paris',country:'France',addr:'16e arr. Paris',prefs:['Bentley Continental','Mercedes Classe S','Rolls-Royce Ghost'],services:['Discrétion absolue','Facture société'],lang:'Français',com:'Appel direct',locations:24,revenue:'28 800 €',panier:'1 200 €',notes:'Préfère les berlines sobres et discrètes. Facturation systématique en nom société.'},
+  {name:'Conciergerie Élysées',initials:'CE',color:'#533f8a',seg:'Conciergerie',email:'fleet@conciergerie-elysees.fr',phone:'+33 1 44 77 88 99',whatsapp:'+33 6 00 11 22 33',city:'Paris 8e',country:'France',addr:'75 Avenue des Champs-Élysées',prefs:['Tout le parc'],services:['Priorité disponibilité','Facturation mensuelle','SLA 2h'],lang:'Français / Anglais',com:'Email + WhatsApp',locations:41,revenue:'120 000 €',panier:'2 927 €',notes:'Compte clé. SLA réponse < 2h. Facturation groupée mensuelle. Contact: Marie D.'},
+  {name:'Marco Moretti',initials:'MM',color:'#a32d2d',seg:'Premium',email:'m.moretti@moretti-design.it',phone:'+39 345 678 9012',whatsapp:'+39 345 678 9012',city:'Milan / Monaco',country:'Italie',addr:'Hôtel de Paris Monaco',prefs:['McLaren 720S','Ferrari SF90','Lamborghini Urus'],services:['Livraison Monaco','Track Day possible'],lang:'Italien / Anglais',com:'WhatsApp',locations:6,revenue:'27 000 €',panier:'4 500 €',notes:'Passionné de sportives. Demande souvent le track day. Séjours Monaco GP.'},
+  {name:'Isabelle de Beaumont',initials:'IB',color:'#4a3060',seg:'Premium',email:'i.beaumont@beaumont.fr',phone:'+33 6 78 90 12 34',whatsapp:'+33 6 78 90 12 34',city:'Neuilly-sur-Seine',country:'France',addr:'Résidence Dauphine, Neuilly',prefs:['Rolls-Royce Ghost','Bentley Flying Spur','Porsche 911 Cab.'],services:['Parfum Rose','Livraison résidence'],lang:'Français',com:'Appel direct',locations:12,revenue:'14 400 €',panier:'1 200 €',notes:'Préfère les cabriolets et le blanc. Appeler 1h avant livraison.'},
+];
+
+// ─── INIT ───
+function init(){
+  buildCal(); buildMonthlyChart(); buildDailyBars(); buildFleetBars();
+  buildTodayTimeline(); buildEcheances(); buildAlertes();
+  buildVehGrid(); buildResaTable(); renderClients();
+  buildContractsPending(); buildContractsTable(); buildELList(); buildFinanceBars();
+}
+
+// ─── CAL ───
+function buildCal(){
+  const s = document.getElementById('cal-strip');
+  const days = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+  const t = new Date();
+  for(let i=-3;i<=9;i++){
+    const d = new Date(t); d.setDate(t.getDate()+i);
+    const el = document.createElement('div');
+    el.className='cal-day'+(i===0?' today':'')+(Math.random()>.4?' has-event':'');
+    el.innerHTML=`<div class="dn">${days[d.getDay()]}</div><div class="dd">${d.getDate()}</div><div class="ddot"></div>`;
+    el.onclick=()=>{document.querySelectorAll('.cal-day').forEach(x=>x.classList.remove('today'));el.classList.add('today');};
+    s.appendChild(el);
+  }
+}
+
+// ─── CHARTS ───
+function buildMonthlyChart(){
+  const c = document.getElementById('monthly-chart');
+  const max = Math.max(...CA_MONTHLY.filter(v=>v!==null));
+  CA_MONTHLY.forEach((v,i)=>{
+    const row = document.createElement('div');
+    row.className='bar-row';
+    const pct = v?Math.round(v/max*100):0;
+    const color = i===2?'bar-val-gold':i<2?'bar-val-blue':'';
+    row.innerHTML=`<span class="bar-label">${MONTHS[i]}</span><div class="bar-track"><div class="${color||'bar-val-gold'}" style="width:${pct}%;opacity:${v?1:.2}"></div></div><span class="bar-num">${v?v+'k €':'—'}</span>`;
+    c.appendChild(row);
+  });
+}
+
+function buildDailyBars(){
+  const max=Math.max(...CA_DAILY);
+  const bw=document.getElementById('daily-bars');
+  const lw=document.getElementById('daily-labels');
+  const today=new Date();
+  CA_DAILY.forEach((v,i)=>{
+    const d=new Date(today);d.setDate(today.getDate()-6+i);
+    const b=document.createElement('div');
+    b.className='mbar';
+    b.style.cssText=`height:${Math.round(v/max*100)}%;background:${i===6?'var(--gold)':'rgba(201,168,76,.35)'};`;
+    b.innerHTML=`<div class="mbar-tip">${v.toLocaleString('fr')} €</div>`;
+    bw.appendChild(b);
+    const l=document.createElement('div');
+    l.style.cssText='flex:1;text-align:center;font-size:8.5px;color:var(--mist);';
+    l.textContent=DAYS_SHORT[d.getDay()];
+    lw.appendChild(l);
+  });
+}
+
+function buildFleetBars(){
+  const c=document.getElementById('fleet-status-bars');
+  VEHICLES.forEach(v=>{
+    const cls=v.status==='Disponible'?'prog-fill green':v.status==='Maintenance'?'prog-fill red':'prog-fill';
+    c.innerHTML+=`<div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px;color:var(--silver)">${v.name} ${v.model.split('·')[0].trim()}</span><div style="display:flex;gap:6px;align-items:center"><span class="badge ${v.statusCls}">${v.status}</span><span style="font-size:11px;color:var(--white)">${v.occ}%</span></div></div><div class="prog"><div class="${cls}" style="width:${v.occ}%"></div></div></div>`;
+  });
+}
+
+function buildTodayTimeline(){
+  const c=document.getElementById('today-timeline');
+  const items=[
+    {dot:'var(--gold)',title:'Rolls-Royce Phantom — M. Al-Rashid',sub:'09:00 → 19:00 · CDG T2E · <span class="badge bg">En cours</span>'},
+    {dot:'var(--info)',title:'Lamborghini Urus — Mme Chen',sub:'14:30 → 23 Mar. · George V · <span class="badge bi">Confirmée</span>'},
+    {dot:'var(--success)',title:'Bentley Continental — M. Dupont',sub:'18:00 → 21:00 · Soirée privée · <span class="badge bb">Prête</span>'},
+    {dot:'var(--mist)',title:'Ferrari SF90 — En attente validation',sub:'20:00 → 23 Mar. · <span class="badge bm">En attente</span>'},
+  ];
+  items.forEach(it=>{c.innerHTML+=`<div class="tl-item"><div class="tl-dot" style="background:${it.dot}"></div><div class="tl-body"><div class="tl-title">${it.title}</div><div class="tl-sub">${it.sub}</div></div></div>`;});
+}
+
+function buildEcheances(){
+  const c=document.getElementById('echeances-list');
+  const items=[
+    {day:'22',mon:'Mar',title:'Ferrari SF90 — Révision 20 000 km',sub:'Urgente — dans 1 jour',cls:'br'},
+    {day:'25',mon:'Mar',title:'Assurance flotte — Renouvellement',sub:'4 contrats à regrouper — Économie ~4 200€',cls:'bw'},
+    {day:'30',mon:'Avr',title:'Lamborghini Urus — Contrôle technique',sub:'CT annuel obligatoire',cls:'bg'},
+    {day:'15',mon:'Mai',title:'Rolls-Royce Phantom — Révision annuelle',sub:'Concessionnaire agréé RR',cls:'bm'},
+    {day:'10',mon:'Jun',title:'McLaren 720S — CT + Révision 30k',sub:'Grouper les interventions',cls:'bm'},
+    {day:'20',mon:'Jun',title:'Bentley Continental — Révision',sub:'Révision 15 000 km prévue',cls:'bm'},
+  ];
+  items.forEach(it=>{c.innerHTML+=`<div class="ech-item"><div class="ech-date"><div class="ech-day">${it.day}</div><div class="ech-mon">${it.mon}</div></div><div class="ech-body"><div class="ech-title">${it.title}</div><div class="ech-sub">${it.sub}</div></div><span class="badge ${it.cls}" style="flex-shrink:0">${it.cls==='br'?'Urgent':it.cls==='bw'?'Proche':'Planifié'}</span></div>`;});
+}
+
+function buildAlertes(){
+  const c=document.getElementById('alertes-list');
+  c.innerHTML=`
+    <div class="alert alert-red"><div class="alert-title" style="color:var(--danger)">⚠ Ferrari SF90 — Révision urgente dans 1 jour</div><div class="alert-body">Immobilisation prévue 2j. Impact sur réservation du 23 mars à anticiper.</div></div>
+    <div class="alert alert-gold"><div class="alert-title" style="color:var(--gold)">↑ Monaco GP dans 14 jours — Opportunité +50% CA</div><div class="alert-body">Réévaluer les tarifs weekend : +35 à 50% recommandé. 8 demandes reçues cette semaine.</div></div>
+    <div class="alert alert-warn"><div class="alert-title" style="color:var(--warn)">◎ 2 contrats non signés depuis +48h</div><div class="alert-body">Al-Rashid Week-end & Ferrari SF90. Relance automatique disponible.</div></div>
+    <div class="alert alert-green"><div class="alert-title" style="color:var(--success)">✓ Paiement reçu — 3 200 €</div><div class="alert-body">M. Al-Rashid · Location 3 jours Phantom · Solde confirmé.</div></div>
+    <div class="alert alert-blue"><div class="alert-title" style="color:var(--info)">★ Nouvel avis 5/5</div><div class="alert-body">Mme Chen — "Service parfait, véhicule impeccable, livraison ponctuelle."</div></div>`;
+}
+
+// ─── PARC ───
+function buildVehGrid(){
+  const g=document.getElementById('veh-grid');
+  VEHICLES.forEach(v=>{
+    const urgentRev = v.rev.includes('Avr') || v.rev.includes('Mar');
+    g.innerHTML+=`<div class="veh-card" onclick="toast('${v.name} ${v.model} — Fiche complète')">
+      <div class="veh-img">${v.icon}<span class="veh-badge badge ${v.statusCls}">${v.status}</span></div>
+      <div class="veh-body">
+        <div class="veh-name">${v.name}</div>
+        <div class="veh-model">${v.model} · ${v.color}</div>
+        <div class="veh-price">${v.price.toLocaleString('fr')}<span> €/jour</span></div>
+        <div class="veh-stats">
+          <div class="veh-stat"><div class="veh-stat-val">${v.km.toLocaleString('fr')} km</div><div class="veh-stat-lbl">Kilométrage</div></div>
+          <div class="veh-stat"><div class="veh-stat-val">${v.occ}%</div><div class="veh-stat-lbl">Occupation</div></div>
+          <div class="veh-stat"><div class="veh-stat-val">${v.power}</div><div class="veh-stat-lbl">Puissance</div></div>
+          <div class="veh-stat"><div class="veh-stat-val">${v.km_limit} km</div><div class="veh-stat-lbl">Franchise/j</div></div>
+        </div>
+        <div class="prog" style="margin:10px 0 12px"><div class="prog-fill" style="width:${v.occ}%"></div></div>
+        <div style="display:flex;flex-direction:column;gap:5px;font-size:10.5px;color:var(--mist)">
+          <div style="display:flex;justify-content:space-between"><span>Révision</span><span style="color:${urgentRev?'var(--danger)':'var(--silver)'}">${v.rev} ${urgentRev?'⚠':''}</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Contrôle tech.</span><span style="color:var(--silver)">${v.ct}</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Assurance</span><span style="color:var(--silver)">${v.ins}</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Caution</span><span style="color:var(--gold)">${v.caution.toLocaleString('fr')} €</span></div>
+        </div>
+      </div>
+      <div class="veh-footer">
+        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();toast('Fiche véhicule ouverte')">Détails</button>
+        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();openM('m-reservation')">Louer</button>
+        <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="event.stopPropagation();toast('Planning véhicule ouvert')">Planning</button>
+      </div>
+    </div>`;
+  });
+}
+
+// ─── RESA TABLE ───
+function buildResaTable(){
+  const t=document.getElementById('resa-tbody');
+  RESERVATIONS.forEach(r=>{
+    const cCls=r.contract==='Signé'?'bb':'br';
+    t.innerHTML+=`<tr>
+      <td><div class="td-primary">${r.client}</div></td>
+      <td>${r.vehicle}</td>
+      <td>${r.period}</td>
+      <td style="font-size:11px;color:var(--mist)">${r.lieu}</td>
+      <td class="td-gold">${r.amount}</td>
+      <td><span class="badge ${r.sc}">${r.status}</span></td>
+      <td><span class="badge ${cCls}">${r.contract}</span></td>
+      <td style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" onclick="toast('Dossier ouvert')">Voir</button><button class="btn btn-outline btn-sm" onclick="toast('Contrat ouvert')">✎</button></td>
+    </tr>`;
+  });
+}
+
+// ─── CLIENTS ───
+function renderClients(){
+  const f=(document.getElementById('client-filter')||{}).value||'';
+  const g=document.getElementById('clients-grid');
+  g.innerHTML='';
+  CLIENTS.filter(c=>!f||c.seg===f).forEach(c=>{
+    const segCls={'VVIP':'bg','Premium':'bb','Corporate':'bi','Conciergerie':'bw'}[c.seg]||'bm';
+    g.innerHTML+=`<div class="client-card">
+      <div class="client-header">
+        <div class="client-av" style="background:${c.color};color:#fff">${c.initials}</div>
+        <div class="client-info">
+          <div class="client-name">${c.name}</div>
+          <div style="display:flex;gap:6px;margin-bottom:4px"><span class="badge ${segCls}">${c.seg}</span><span style="font-size:10.5px;color:var(--mist)">${c.city}</span></div>
+        </div>
+      </div>
+      <div class="client-body">
+        <div class="client-detail"><span class="icon">✉</span><span>${c.email}</span></div>
+        <div class="client-detail"><span class="icon">📞</span><span>${c.phone}</span></div>
+        <div class="client-detail"><span class="icon">💬</span><span>WhatsApp : ${c.whatsapp}</span></div>
+        <div class="client-detail"><span class="icon">📍</span><span>${c.addr}</span></div>
+        <div class="client-detail"><span class="icon">🗣</span><span>${c.lang} · Via ${c.com}</span></div>
+        <div class="client-kpis">
+          <div class="client-kpi"><div class="client-kpi-val">${c.locations}</div><div class="client-kpi-lbl">Locations</div></div>
+          <div class="client-kpi"><div class="client-kpi-val" style="font-size:13px">${c.revenue}</div><div class="client-kpi-lbl">CA total</div></div>
+          <div class="client-kpi"><div class="client-kpi-val" style="font-size:13px">${c.panier}</div><div class="client-kpi-lbl">Panier moy.</div></div>
+        </div>
+        <div class="client-prefs">
+          <div class="client-prefs-title">Véhicules préférés</div>
+          ${c.prefs.map(p=>`<span class="pref-tag">${p}</span>`).join('')}
+        </div>
+        <div class="client-prefs" style="margin-top:8px">
+          <div class="client-prefs-title">Services</div>
+          ${c.services.map(s=>`<span class="pref-tag" style="background:rgba(85,136,204,.1);color:var(--info);border-color:rgba(85,136,204,.2)">${s}</span>`).join('')}
+        </div>
+        ${c.notes?`<div style="margin-top:12px;padding:10px;background:var(--graph);border-radius:6px;font-size:11px;color:var(--mist);line-height:1.6">${c.notes}</div>`:''}
+      </div>
+      <div class="client-footer">
+        <button class="btn btn-ghost btn-sm" onclick="toast('Historique ${c.name} ouvert')">Historique</button>
+        <button class="btn btn-outline btn-sm" onclick="openM('m-reservation')">+ Réservation</button>
+        <button class="btn btn-ghost btn-sm" onclick="toast('Message envoyé à ${c.name}')">Message</button>
+      </div>
+    </div>`;
+  });
+}
+
+// ─── CONTRACTS ───
+function buildContractsPending(){
+  const c=document.getElementById('contracts-pending');
+  c.innerHTML=`
+    <div class="contract-card">
+      <div class="contract-hdr"><div><div class="contract-title">CTR-2025-039 — Ferrari SF90</div><div style="font-size:11px;color:var(--mist);margin-top:2px">Conciergerie Hôtel XX · 28-30 Mar. · 4 400 €</div></div><span class="badge br">Non signé</span></div>
+      <div style="font-size:11.5px;color:var(--warn)">⏳ Envoyé il y a 52h — Relance recommandée</div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-ghost btn-sm" onclick="toast('Relance envoyée ✓')">↺ Relancer</button>
+        <button class="btn btn-outline btn-sm" onclick="toast('Lien de signature copié')">Copier lien</button>
+      </div>
+    </div>
+    <div class="contract-card">
+      <div class="contract-hdr"><div><div class="contract-title">CTR-2025-040 — McLaren 720S</div><div style="font-size:11px;color:var(--mist);margin-top:2px">M. Moretti · 25-27 Mar. · 4 500 €</div></div><span class="badge bw">En cours</span></div>
+      <div style="font-size:11.5px;color:var(--mist)">Envoyé il y a 12h — En attente de retour</div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-ghost btn-sm" onclick="toast('Statut vérifié')">Vérifier statut</button>
+      </div>
+    </div>`;
+}
+
+function buildContractsTable(){
+  const t=document.getElementById('contracts-tbody');
+  const data=[
+    {ref:'CTR-2025-038',client:'M. Al-Rashid',veh:'Rolls-Royce Phantom',period:'21-24 Mar.',amt:'5 400 €',sign:'Signé',sc:'bb'},
+    {ref:'CTR-2025-037',client:'Mme Chen',veh:'Lamborghini Urus',period:'21-23 Mar.',amt:'1 900 €',sign:'Signé',sc:'bb'},
+    {ref:'CTR-2025-036',client:'M. Dupont',veh:'Bentley Continental',period:'21 Mar.',amt:'1 200 €',sign:'Signé',sc:'bb'},
+    {ref:'CTR-2025-035',client:'Mme Beaumont',veh:'Porsche 911',period:'22 Mar.',amt:'700 €',sign:'Signé',sc:'bb'},
+    {ref:'CTR-2025-034',client:'Conciergerie Élysées',veh:'McLaren 720S',period:'15-17 Mar.',amt:'4 500 €',sign:'Signé',sc:'bb'},
+  ];
+  data.forEach(d=>{t.innerHTML+=`<tr><td><div class="td-primary">${d.ref}</div></td><td>${d.client}</td><td>${d.veh}</td><td>${d.period}</td><td class="td-gold">${d.amt}</td><td><span class="badge ${d.sc}">${d.sign}</span></td></tr>`;});
+}
+
+// ─── ÉTAT DES LIEUX ───
+function buildELList(){
+  const c=document.getElementById('el-list');
+  c.innerHTML=`
+    <div class="contract-card">
+      <div class="contract-hdr"><div><div class="contract-title">EL-2025-041 — Rolls-Royce Phantom</div><div style="font-size:11px;color:var(--mist);margin-top:2px">M. Al-Rashid · Départ · 21 Mar. 08:45</div></div><span class="badge bb">Validé</span></div>
+      <div class="contract-meta">
+        <div class="contract-field"><div class="contract-field-lbl">Kilométrage départ</div><div class="contract-field-val">8 240 km</div></div>
+        <div class="contract-field"><div class="contract-field-lbl">Carburant</div><div class="contract-field-val">Plein ✓</div></div>
+        <div class="contract-field"><div class="contract-field-lbl">État carrosserie</div><div class="contract-field-val" style="color:var(--success)">RAS</div></div>
+        <div class="contract-field"><div class="contract-field-lbl">Signature client</div><div class="contract-field-val" style="color:var(--success)">✓ Signée digitalement</div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-ghost btn-sm" onclick="toast('EL ouvert en PDF')">Voir PDF</button><button class="btn btn-ghost btn-sm" onclick="toast('EL retour créé')">Créer EL retour</button></div>
+    </div>
+    <div class="contract-card">
+      <div class="contract-hdr"><div><div class="contract-title">EL-2025-040 — McLaren 720S</div><div style="font-size:11px;color:var(--mist);margin-top:2px">M. Moretti · Retour · 18 Mar.</div></div><span class="badge bw">Litige</span></div>
+      <div class="contract-meta">
+        <div class="contract-field"><div class="contract-field-lbl">Kilométrage retour</div><div class="contract-field-val">19 240 km (+340 km)</div></div>
+        <div class="contract-field"><div class="contract-field-lbl">Carburant</div><div class="contract-field-val" style="color:var(--warn)">3/4 ⚠</div></div>
+        <div class="contract-field"><div class="contract-field-lbl">Dommage constaté</div><div class="contract-field-val" style="color:var(--danger)">Rayure flanc G.</div></div>
+        <div class="contract-field"><div class="contract-field-lbl">Signature client</div><div class="contract-field-val" style="color:var(--warn)">⏳ En attente</div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-ghost btn-sm" onclick="toast('Photos consultées')">Voir photos</button><button class="btn btn-danger btn-sm" onclick="toast('Sinistre lié ouvert')">Voir sinistre</button></div>
+    </div>
+    <div class="contract-card">
+      <div class="contract-hdr"><div><div class="contract-title">EL-2025-039 — Lamborghini Urus</div><div style="font-size:11px;color:var(--mist);margin-top:2px">Mme Chen · Départ · 21 Mar. 14:15</div></div><span class="badge bi">En cours</span></div>
+      <div style="font-size:11.5px;color:var(--mist)">Envoyé pour signature client · En attente de retour</div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-ghost btn-sm" onclick="toast('Rappel envoyé')">Rappeler</button></div>
+    </div>`;
+}
+
+// ─── FINANCES BARS ───
+function buildFinanceBars(){
+  const c=document.getElementById('finance-bars');
+  if(!c)return;
+  const max=Math.max(...VEHICLES.map(v=>v.revenue));
+  VEHICLES.forEach(v=>{
+    c.innerHTML+=`<div class="bar-row"><span class="bar-label">${v.name}</span><div class="bar-track"><div class="bar-val-gold" style="width:${Math.round(v.revenue/max*100)}%"></div></div><span class="bar-num">${(v.revenue/1000).toFixed(0)}k €</span></div>`;
+  });
+}
+
+// ─── EL ZONE TOGGLE ───
+function toggleELZone(el,zone){
+  const isOk=el.classList.contains('ok');
+  el.classList.toggle('ok',!isOk);
+  el.classList.toggle('dmg',isOk);
+  const ico=el.querySelector('.el-zone-icon');
+  const st=el.querySelector('.el-zone-status');
+  if(!isOk){ico.textContent='⚠️';st.textContent='✗ Dommage';st.style.color='var(--danger)';}
+  else{ico.textContent='🔲';st.textContent='✓ RAS';st.style.color='var(--success)';}
+  toast(zone+' : '+(isOk?'Dommage signalé':'Marqué RAS'));
+}
+
+// ─── NAV ───
+const PAGE_TITLES={
+  dashboard:'Tableau de <em>bord</em>',parc:'Parc <em>véhicules</em>',reservations:'Réservations <em>& Planning</em>',
+  clients:'Clients <em>VIP</em>',contrats:'Contrats <em>dématérialisés</em>',etatlieux:'États des <em>lieux</em>',
+  portail:'Portail <em>client</em>',finances:'Finances <em>& Rentabilité</em>',sinistres:'Sinistres <em>& Risques</em>',assistant:'Assistant <em>IA Prestige</em>'
+};
+function nav(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg)pg.classList.add('active');
+  if(el){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));el.classList.add('active');}
+  document.getElementById('page-title').innerHTML=PAGE_TITLES[id]||id;
+}
+
+// ─── MODAL ───
+function openM(id){document.getElementById(id).classList.add('open');}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+
+// ─── TOAST ───
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ─── AI ───
+const AI_KB={
+  occupation:"Pour optimiser votre taux d'occupation en basse saison :\n\n• Partenariats hôtels 5★ et palaces (ils cherchent des solutions clé en main)\n• Tarification dynamique : -15 à -25% sur jours creux, durées minimales 3 jours\n• Programme fidélité : réservation anticipée avec -10% pour clients récurrents\n• Cibler les événements corporate en semaine (séminaires, incentives)\n• Offres 'Weekend Prestige' packagées avec chauffeur\n• Développer les partenariats conciergeries et agences événementielles\n\nObjectif réaliste : passer de 65% à 80% d'occupation annuelle.",
+  tarif:"Pour fixer le tarif optimal ce weekend à Monaco GP :\n\n• Tarif de base Phantom Paris : 1 600 - 2 200 €/jour\n• Coefficient Monaco GP weekend : ×1.5 à ×2.0\n• Avec chauffeur : +400-600 €/jour\n• Package VIP Monaco (3 jours) : 8 000 - 12 000 € forfait\n\nRecommandation : 2 800 - 3 200 €/jour. Pratiquez une tarification par enchère silencieuse pour les 2 semaines avant l'événement.",
+  assurance:"Couvertures indispensables pour flotte luxe :\n\n• RC Pro 'loueur véhicules de prestige' (spécifique, pas standard)\n• Valeur agréée — non valeur vénale\n• Franchise 0€ options disponibles (répercuter en caution)\n• Protection fraudes identité et arnaques location\n• Perte d'exploitation longue durée\n• Vol et tentative de vol\n\nActeurs recommandés : AXA Pro, Albingia, Covea Fleet. Budget estimé : 28 000 - 45 000 €/an.",
+  vvip:"Stratégie de fidélisation VVIP :\n\n• Profil ultra-détaillé : température habitacle, musique, eau, parfums\n• Contact proactif 72h avant : confirmation + anticipation des besoins\n• Surprises mémorisées : fleurs anniversaire, bouteille préférée\n• Priorité absolue : le véhicule favori toujours disponible\n• Rapport post-location avec photos + message directeur\n• Programme de statut avec avantages exclusifs (surclassement, priorité)\n\nUn client VVIP bien traité génère 3 à 5 recommandations qualifiées.",
+  reglementation:"Obligations légales France 2025 :\n\n• Code APE : 7711A (location véhicules sans conducteur)\n• Vérification d'identité + permis obligatoire — photocopie conservée 3 ans\n• Assurance RC Pro et tous risques flotte exigée\n• État des lieux contradictoire signé départ ET retour\n• Caution : préauto ou blocage CB (2 000 - 10 000€ selon véhicule)\n• RGPD : consentement explicite pour données clients\n• TVA 20% sur toutes locations courte durée\n• Minimum 21 ans et 2 ans de permis recommandé\n• Contrat de location conforme : durée, tarif, conditions, franchise",
+  contrat:"Clauses obligatoires d'un contrat de location luxe :\n\n• Identité complète locataire + permis vérifié\n• Description exacte du véhicule (immat, km départ)\n• Durée, lieu de prise en charge et restitution\n• Tarif, caution et modalités de paiement\n• Kilométrage inclus et surcoût au-delà\n• Conditions d'utilisation (pas de sous-location, zone géographique)\n• Clause sinistre et responsabilités\n• État des lieux contradictoire annexé\n• Signature électronique certifiée (eIDAS)\n\nJe peux vous générer un modèle complet via la section Contrats.",
+  etatlieux:"Guide d'un état des lieux opposable :\n\n• Réaliser AVANT remise des clés et APRÈS restitution\n• Photo systématique de chaque panneau de carrosserie (min. 12 photos)\n• Photo compteur kilométrique + tableau de bord\n• Photo niveau carburant\n• Numérotation et horodatage automatique des photos\n• Signature électronique du client sur tablette ou via lien SMS\n• Archivage horodaté + géolocalisé\n• Conservation 5 ans minimum\n\nL'app génère automatiquement un PDF certifié envoyé au client.",
+  ete:"Stratégie tarifaire haute saison été 2025 :\n\n• Juillet-Août : coefficient ×1.3 minimum, ×1.6 sur Côte d'Azur\n• Cannes Festival (14-24 mai) : ×1.8 à ×2.2\n• Monaco GP (25 mai) : ×2.0 à ×2.5\n• Saint-Tropez high-season : prix à la semaine avec réduction -10%\n• Ibiza / Mykonos : envisager une présence partenaire\n\nOuverture des réservations 2 mois à l'avance avec acompte 30%.",
+  rapport:"Rapport de performance Mars 2025 :\n\n• CA : 87 000 € (+12% vs Fév.)\n• Taux d'occupation : 74% — objectif 75% quasi atteint\n• Meilleur véhicule : Rolls-Royce Phantom (88% d'occupation — 52k€)\n• Véhicule sous-performant : Ferrari SF90 (55% — maintenance)\n• Panier moyen : 2 180 €/location\n• Nombre locations : 40 ce mois\n• Coûts sinistres : 1 200 €\n• Score satisfaction : 4.8/5\n\nRecommandations : remettre la Ferrari en service avant le 28 mars, anticiper hausse demande Monaco GP, relancer 3 prospects non aboutis.",
+};
+
+function getAI(msg){
+  const m=msg.toLowerCase();
+  if(m.includes('occupation')||m.includes('basse saison'))return AI_KB.occupation;
+  if(m.includes('tarif')||m.includes('prix')||m.includes('monaco')||m.includes('cannes'))return AI_KB.tarif;
+  if(m.includes('assurance')||m.includes('couverture'))return AI_KB.assurance;
+  if(m.includes('vvip')||m.includes('fidéli')||m.includes('client vip'))return AI_KB.vvip;
+  if(m.includes('réglement')||m.includes('légal')||m.includes('loi'))return AI_KB.reglementation;
+  if(m.includes('contrat')||m.includes('clause'))return AI_KB.contrat;
+  if(m.includes('état des lieux')||m.includes('el ')||m.includes('opposable'))return AI_KB.etatlieux;
+  if(m.includes('été')||m.includes('saison')||m.includes('haute saison'))return AI_KB.ete;
+  if(m.includes('rapport')||m.includes('performance')||m.includes('bilan'))return AI_KB.rapport;
+  return "Je comprends votre demande. En tant que conseiller spécialisé flotte premium, je peux vous aider sur : tarification dynamique, contrats dématérialisés, états des lieux, fidélisation VVIP, assurances, réglementation et rentabilité. Précisez votre besoin pour une réponse ciblée.";
+}
+
+function sendAI(){
+  const inp=document.getElementById('ai-in');
+  const msg=inp.value.trim();if(!msg)return;
+  inp.value='';
+  addMsg('user',msg);
+  const t=addTyping();
+  setTimeout(()=>{t.remove();addMsg('ai',getAI(msg));},1100+Math.random()*500);
+}
+
+function askAI(msg){
+  // navigate to assistant
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-assistant').classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-title').innerHTML=PAGE_TITLES.assistant;
+  document.getElementById('ai-in').value=msg;
+  setTimeout(sendAI,120);
+}
+
+function addMsg(role,text){
+  const c=document.getElementById('ai-msgs');
+  const d=document.createElement('div');
+  d.className='msg '+role;
+  const now=new Date().toLocaleTimeString('fr',{hour:'2-digit',minute:'2-digit'});
+  d.innerHTML=`<div class="msg-bub">${text.replace(/\n/g,'<br>').replace(/•/g,'&bull;')}</div><div class="msg-time">${now}</div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+
+function addTyping(){
+  const c=document.getElementById('ai-msgs');
+  const d=document.createElement('div');
+  d.className='msg ai';
+  d.innerHTML='<div class="msg-bub"><div class="typing"><span></span><span></span><span></span></div></div>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+  return d;
+}
+
+init();
+</script>
+</body>
+</html>
